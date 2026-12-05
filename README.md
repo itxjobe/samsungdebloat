@@ -1,13 +1,19 @@
 # Samsung Galaxy S25 / S26 / Z Fold 8 Debloat Script (OneUI 8, 8.5 and 9)
 
 ![GitHub stars](https://img.shields.io/github/stars/itxjobe/samsungdebloat?style=social)
-![GitHub forks](https://img.shields.io/github/forks/itxjobe/samsungdebloat?style=social)
 ![License](https://img.shields.io/github/license/itxjobe/samsungdebloat)
-![Last commit](https://img.shields.io/github/last-commit/itxjobe/samsungdebloat)
 
 Comprehensive ADB debloat toolkit for the Samsung Galaxy S25 series (OneUI 8), the Galaxy S26 Ultra (OneUI 8.5, Android 16), and the Galaxy Z Fold 8 (OneUI 9, Android 17). It lets you remove bloatware and unnecessary apps to improve performance, battery life, and privacy.
 
 > **TL;DR**: Remove bloatware from your Galaxy S25, S26 or Z Fold 8 (OneUI 8 / 8.5 / 9) without root. Copy a [Canta preset](canta-lists/) → Import from clipboard in Canta → Done in 5 minutes. S26 Ultra owners: see [`07-s26-ultra.txt`](07-s26-ultra.txt). Z Fold 8 / OneUI 9 owners: see [`08-z-fold8.txt`](08-z-fold8.txt). See [Quick Start](#quick-start-easiest-method).
+
+### Supported devices
+
+| Device | OneUI / Android | Status | Start here |
+|---|---|---|---|
+| Galaxy S25 series | OneUI 8 / Android 16 | Tested (S25 Edge) | [`conservative.json`](canta-lists/conservative.json) |
+| Galaxy S26 Ultra | OneUI 8.5 / Android 16 | Tested | [`s26-ultra.json`](canta-lists/s26-ultra.json) |
+| Galaxy Z Fold 8 | OneUI 9 / Android 17 | Packages inspected, removals not test-run | [`z-fold8.json`](canta-lists/z-fold8.json) |
 
 ⭐ **Found this helpful? [Star this repo](https://github.com/itxjobe/samsungdebloat) to help others find it!**
 
