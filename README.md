@@ -11,6 +11,8 @@ Comprehensive ADB debloat toolkit for the Samsung Galaxy S25 series (OneUI 8), t
 
 ⭐ **Found this helpful? [Star this repo](https://github.com/itxjobe/samsungdebloat) to help others find it!**
 
+Maintained by [itxjobe](https://github.com/itxjobe). Updates and new-device notes: [@jobe_io on X](https://x.com/jobe_io).
+
 ## Table of Contents
 - [Features](#features)
 - [Quick Start (Easiest Method)](#quick-start-easiest-method)
