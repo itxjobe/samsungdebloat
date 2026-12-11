@@ -12,8 +12,9 @@
 
 adb shell pm uninstall --user 0 com.samsung.android.app.sketchbook
 
-# Samsung Penup (S Pen community)
-adb shell pm uninstall --user 0 com.samsung.android.penup
+# PENUP is com.sec.penup (verified on the S26 Ultra and the Tab S12+).
+# com.samsung.android.penup does not exist. The command is in the S Pen
+# extras section below.
 
 # SAMSUNG TRANSLATOR & INTERPRETER
 # ============================================
@@ -188,11 +189,12 @@ adb shell pm uninstall --user 0 com.google.audio.hearing.visualization.accessibi
 # ============================================
 
 # ============================================
-# S PEN EXTRAS (Ultra models)
+# S PEN EXTRAS (Ultra phones and Tab S)
 # ============================================
 
-# PENUP (Samsung's S Pen art community app, verified preload on S26 Ultra)
-# Safe to remove if you do not use the PENUP drawing community
+# PENUP (Samsung's S Pen art community app). Verified on the S26 Ultra.
+# On the Tab S12+ (SM-X848U) it is installed and was disabled.
+# Safe to remove if you do not use the PENUP drawing community.
 adb shell pm uninstall --user 0 com.sec.penup
 
 # ============================================

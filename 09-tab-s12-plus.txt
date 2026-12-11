@@ -1,0 +1,182 @@
+# ============================================
+# GALAXY TAB S12+ - ONEUI 9 (ANDROID 17)
+# ============================================
+# Package list captured from a Galaxy Tab S12+ (SM-X848U, AT&T, CSC ATT)
+# running OneUI 9.0 / Android 17, build X848USQU2AZJA, October 5 2026
+# security patch. MediaTek MT6993, 12 GB RAM, 256 GB storage.
+#
+# These packages are additional to the main 01-08 lists. The 01-07 lists
+# still apply; packages they name that are not on this tablet just report
+# "not installed". OneUI 9 Galaxy AI notes in 08-z-fold8.txt also apply.
+# Cover-screen and Flex mode notes do not: this is not a foldable, and
+# com.samsung.android.app.aodservice is not installed.
+#
+# HOW THIS LIST WAS BUILT: every package below was confirmed present and
+# inspected with dumpsys (code path, shared UID, enabled state, components).
+# Removals were NOT test-run on the reference tablet. Start with the SAFE
+# section, reboot, and check the features you use.
+#
+# Start with canta-lists/conservative.json or 01 + 02, then the SAFE
+# section here (or canta-lists/tab-s12-plus.json). Do not use the Fold 8
+# preset as the tablet preset. Read the KEEP section before you run
+# moderate.json: it removes Samsung Notes.
+#
+# VARIANT NOTE: Wi-Fi-only and other carrier units will not have the AT&T
+# packages. Missing packages just report "not installed".
+#
+# Every removal is reversible (see RESTORE-GUIDE.md or a factory reset).
+# ============================================
+
+
+# ============================================
+# SAFE TO REMOVE
+# ============================================
+# Same bar as the Fold 8 safe list: present on this tablet, not a shared
+# system UID, not S Pen / DeX / Second Screen. The Fold 8 safe packages
+# that are NOT installed here (Easy mode contacts widget, cold wallet,
+# XR glasses stub, es-MX and pt-BR voice packs) are omitted.
+
+# People edge panel (favorite contacts Edge panel)
+adb shell pm uninstall --user 0 com.samsung.android.service.peoplestripe
+
+# Warranty Care (warranty status and repair pages)
+adb shell pm uninstall --user 0 com.samsung.android.warrantycare
+
+# GPUWatch (developer GPU / frame-rate overlay). This is not the MT6993
+# GPU driver. Those drivers are in the KEEP section.
+adb shell pm uninstall --user 0 com.samsung.gpuwatchapp
+
+# Voice Access (hands-free accessibility control). Keep if you use it.
+adb shell pm uninstall --user 0 com.google.android.apps.accessibility.voiceaccess
+
+# Android Linux terminal (Android 17 virtual machine terminal)
+adb shell pm uninstall --user 0 com.android.virtualization.terminal
+
+# Android version easter egg
+adb shell pm uninstall --user 0 com.android.egg
+
+# Spanish (US) Samsung TTS voice. Keep com.samsung.SMT (the engine) and
+# com.samsung.SMT.lang_en_us_l03 if you use English readouts. This tablet
+# does not ship the es-MX or pt-BR packs.
+adb shell pm uninstall --user 0 com.samsung.SMT.lang_es_us_l01
+
+
+# ============================================
+# OPTIONAL - TABLET FEATURES
+# ============================================
+# Feature trade-offs. Not in tab-s12-plus.json.
+
+# Samsung Drawing / AI Drawing (Sketchbook). Shipped disabled on the
+# reference SM-X848U.
+adb shell pm uninstall --user 0 com.samsung.android.app.sketchbook
+
+# PENUP (S Pen social drawing app). Also listed in 04-optional-removals.txt.
+# Shipped disabled on the reference tablet.
+adb shell pm uninstall --user 0 com.sec.penup
+
+# Samsung Flow. Phone-to-tablet continuity: notifications, clipboard, and
+# screen sharing (SamsungFlowTabletService). Shipped disabled on the
+# reference SM-X848U. Keep it if you link this tablet to a phone.
+adb shell pm uninstall --user 0 com.samsung.android.galaxycontinuity
+
+# Daily Board. Also registers for DeX desktop-mode and dock events.
+# Removing it disables Daily Board. It is not the DeX engine.
+adb shell pm uninstall --user 0 com.samsung.android.homemode
+
+# Smart View (screen casting). The player activity for Second Screen lives
+# in this package. Keep it if you cast or use Second Screen.
+adb shell pm uninstall --user 0 com.samsung.android.smartmirroring
+
+# Audio mirroring used with Second Screen and wireless playback.
+adb shell pm uninstall --user 0 com.samsung.android.audiomirroring
+
+# S Pen Reading Glass (hover magnifier service). Keep if you use it.
+adb shell pm uninstall --user 0 com.samsung.android.app.readingglass
+
+# S Pen air-view dictionary (SmartEye). Keep if you use it.
+adb shell pm uninstall --user 0 com.samsung.android.service.airviewdictionary
+
+# My Devices (quick settings tile and device list)
+adb shell pm uninstall --user 0 com.samsung.android.mydevice
+
+# AT&T Mobile Key. This is an EAP Wi-Fi login service
+# (EapService.MyEapService), not a store app. Skip it if this tablet
+# signs into AT&T Wi-Fi through the SIM. com.att.myWireless,
+# com.att.personalcloud and com.att.dh are already in 02 and are
+# installed here. com.att.android.attsmartwifi, com.att.tv and
+# com.att.iqi are not installed.
+adb shell pm uninstall --user 0 com.att.csoiam.mobilekey
+
+
+# ============================================
+# KEEP - DO NOT REMOVE ON THIS TABLET
+# ============================================
+# Listed as KEEP notes, not removals.
+#
+# S Pen. com.samsung.android.sdk.pen and com.samsung.android.sdk.penremote
+# are not installed. The pen UI is Air Command:
+# com.samsung.android.service.aircommand     - Air Command (S Pen menu)
+# com.samsung.android.aircommandmanager      - Air Command factory manager
+# com.samsung.android.sdk.handwriting        - Handwriting service
+# com.samsung.android.sdk.ocr                - OCR data used by pen features
+# com.samsung.android.app.notes              - Samsung Notes. moderate.json
+#                                              removes this. Keep it if you
+#                                              write with the S Pen.
+#
+# DeX and Link to Windows. There is no separate DeX package on this build.
+# Desktop mode lives in System UI.
+# com.android.systemui                       - System UI, including DeX
+# com.samsung.android.honeyboard             - Samsung Keyboard. Removing it
+#                                              can bootloop DeX.
+# com.samsung.android.mdx                    - Link to Windows service
+#                                              (apk LinkToWindowsService)
+# com.samsung.android.mdx.kit                - Link to Windows kit
+# com.sec.android.app.launcher               - One UI Home
+#
+# Second Screen:
+# com.samsung.android.secondscreen           - Second Screen
+# com.samsung.android.secondconnection       - Second Screen connection.
+#                                              Runs as android.uid.system.
+#                                              Do not remove.
+#
+# GPU drivers for the MediaTek MT6993. These are not GPUWatch.
+# com.samsung.gamedriver.mt6993
+# com.samsung.pregpudriver.mt6993
+#
+# Shared-UID packages that look removable and are not:
+# com.samsung.android.forest                 - Digital Wellbeing.
+#                                              android.uid.system.
+# com.samsung.android.app.clockpack          - Clock faces.
+#                                              android.uid.systemui.
+# com.samsung.android.motionphoto.app        - Motion Photo.
+#                                              android.uid.system.
+# com.samsung.android.ssco                   - Semantic search data provider.
+#
+# Galaxy AI (same packages as 08-z-fold8.txt, confirmed present here):
+# com.samsung.android.aicore
+# com.google.android.aicore
+# com.samsung.android.intellivoiceservice
+# com.samsung.android.offline.languagemodel
+# com.samsung.android.vision.model
+# com.samsung.android.scs
+# com.samsung.android.visual.cloudcore
+# com.samsung.android.photoremasterservice
+# com.samsung.android.callassistant
+# com.samsung.android.app.interpreter
+# com.samsung.android.smartsuggestions        - Now Brief (optional)
+#
+# Wallpaper (no cover screen on this tablet):
+# com.samsung.android.app.dressroom
+#
+# Bixby on this OneUI 9 build, same set as the Z Fold 8:
+# com.samsung.android.bixby.agent, .wakeup, .ondevice.enus, .ondevice.esus.
+# bixby.service, bixby.voiceinput and bixbyvision.framework are absent.
+#
+# Other:
+# com.android.contactspicker                 - Android 17 contacts picker
+# com.google.android.as                      - Android System Intelligence
+# com.google.android.mosey                   - Google cross-device sharing
+# com.google.android.apps.carrier.carrierwifi- Carrier Wi-Fi (keep on AT&T
+#                                              if auto-login matters)
+# Knox, kgclient, and the telephony stack. Do not remove those.
+# ============================================

@@ -106,6 +106,20 @@ Adds safe removals for a Galaxy Z Fold 8 (SM-F971U1, OneUI 9 / Android 17), on t
 
 ---
 
+### tab-s12-plus.json
+**Galaxy Tab S12+ (OneUI 9)** - Safe extras
+
+Adds safe removals for a Galaxy Tab S12+ (SM-X848U, AT&T, OneUI 9 / Android 17), on top of the conservative preset:
+- Samsung extras that are actually installed (People edge, Warranty Care, GPUWatch)
+- Unused Google and Android components (Voice Access, Linux terminal, easter egg)
+- Spanish (US) Text-to-Speech voice pack
+
+**Recommended for:** Tab S12+ owners. Run this instead of `z-fold8.json`.
+
+**Note:** Packages were inspected on-device but not removal-tested. S Pen, DeX, Second Screen, the MT6993 GPU drivers, Daily Board, and Samsung Flow are intentionally excluded. See `09-tab-s12-plus.txt`.
+
+---
+
 ## Important Notes
 
 ### Before Importing
@@ -185,4 +199,4 @@ Normal. Canta skips packages that are not installed on your phone, and drops any
 
 ---
 
-**Last Updated:** October 2026 for OneUI 8, 8.5 and 9
+**Last Updated:** December 2026 for OneUI 8, 8.5 and 9

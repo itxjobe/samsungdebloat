@@ -7,7 +7,7 @@ assignees: ''
 ---
 
 **Device Information**
-- Device Model: [e.g., Galaxy S26 Ultra, Z Fold 8]
+- Device Model: [e.g., Galaxy S26 Ultra, Z Fold 8, Tab S12+]
 - OneUI Version: [e.g., 8.5 or 9.0]
 - Android Version: [e.g., 16 or 17]
 

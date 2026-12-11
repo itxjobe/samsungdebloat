@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-Common questions about debloating Samsung Galaxy phones (S25, S26 and Z Fold 8; OneUI 8, 8.5 and 9).
+Common questions about debloating Samsung Galaxy phones and tablets (S25, S26, Z Fold 8 and Tab S12+; OneUI 8, 8.5 and 9).
 
 ## Table of Contents
 1. [General Questions](#general-questions)
@@ -277,7 +277,7 @@ Removing Samsung Keyboard while using DEX can cause bootloop.
 Most packages are the same, but OneUI 8 has some new apps. Scripts are optimized for OneUI 8 but mostly compatible with OneUI 7.
 
 ### Does this work on OneUI 9?
-**Yes.** The lists were checked against a Galaxy Z Fold 8 running OneUI 9 / Android 17. Most packages are unchanged; a few older ones no longer exist and just report "not installed". See `08-z-fold8.txt` for new OneUI 9 packages and the KEEP list, and [POST-UPDATE-GUIDE.md](POST-UPDATE-GUIDE.md) if you are updating.
+**Yes.** The lists were checked against a Galaxy Z Fold 8 and a Galaxy Tab S12+ running OneUI 9 / Android 17. Most packages are unchanged; a few older ones no longer exist and just report "not installed". See `08-z-fold8.txt` for foldables and `09-tab-s12-plus.txt` for the Tab S12+. [POST-UPDATE-GUIDE.md](POST-UPDATE-GUIDE.md) covers updating from OneUI 8 or 8.5.
 
 ### Will this work on future OneUI versions?
 **Probably.** Samsung's bloatware packages stay fairly consistent. New versions may add new bloatware to address.
@@ -287,6 +287,9 @@ Most packages are the same, but OneUI 8 has some new apps. Scripts are optimized
 
 ### What about foldables (Z Fold/Flip)?
 **Yes.** Use `08-z-fold8.txt` (Z Fold 8, OneUI 9). On OneUI 9 the cover screen and Flex mode are part of System UI and OneUI Home, but the cover screen widgets come from `com.samsung.android.app.aodservice` and the cover wallpaper from `com.samsung.android.app.dressroom`, so keep both.
+
+### What about the Galaxy Tab S12+?
+**Yes.** Use `09-tab-s12-plus.txt` and `canta-lists/tab-s12-plus.json`. Inspected on an SM-X848U (AT&T, OneUI 9.0, Android 17). Removals were not test-run. Keep Air Command, System UI (that is DeX on this tablet), Second Screen, and the MT6993 GPU drivers. `moderate.json` removes Samsung Notes, which matters if you use the S Pen. The Fold 8 cover-screen notes do not apply: `aodservice` is not installed.
 
 ---
 
@@ -364,4 +367,4 @@ Community-maintained based on research from:
 
 **Still have questions?** Open an issue on GitHub or check the other documentation files.
 
-**Last Updated:** October 2026 for OneUI 8, 8.5 and 9
+**Last Updated:** December 2026 for OneUI 8, 8.5 and 9

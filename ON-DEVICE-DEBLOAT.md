@@ -65,7 +65,7 @@ Canta imports presets from the **clipboard or pasted text**. There is no file pi
 1. On your phone, open the preset on GitHub and tap **Raw**:
    - [`conservative.json`](canta-lists/conservative.json) - Safest, recommended for beginners
    - [`moderate.json`](canta-lists/moderate.json) - Balanced approach
-   - [`s26-ultra.json`](canta-lists/s26-ultra.json) / [`z-fold8.json`](canta-lists/z-fold8.json) - Device extras
+   - [`s26-ultra.json`](canta-lists/s26-ultra.json) / [`z-fold8.json`](canta-lists/z-fold8.json) / [`tab-s12-plus.json`](canta-lists/tab-s12-plus.json) - Device extras
    - [`remove-bixby.json`](canta-lists/remove-bixby.json) or [`remove-gemini.json`](canta-lists/remove-gemini.json) - Optional AI assistant removal
 2. Select all of the JSON text and copy it
 3. Canta > **Presets** > **Import preset** > **Clipboard** (or paste it into the **Text** tab)
@@ -178,6 +178,7 @@ bash debloat-carriers.sh
 # Device extras (run after conservative or moderate)
 bash s26-ultra-debloat.sh    # Galaxy S26 Ultra, OneUI 8.5
 bash z-fold8-debloat.sh      # Galaxy Z Fold 8, OneUI 9
+bash tab-s12-plus-debloat.sh # Galaxy Tab S12+, OneUI 9
 ```
 
 #### Manual Commands
@@ -377,4 +378,4 @@ This gives you:
 
 ---
 
-**Last Updated:** October 2026 for OneUI 8, 8.5 and 9
+**Last Updated:** December 2026 for OneUI 8, 8.5 and 9

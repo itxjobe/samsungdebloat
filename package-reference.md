@@ -167,7 +167,7 @@ All third-party apps can be safely removed and reinstalled from Play Store if ne
 
 ## Carrier Apps (Examples)
 
-All carrier apps are safe to remove. Package names vary by carrier:
+Carrier store and account apps are safe to remove. Package names vary by carrier. AT&T Mobile Key is the exception noted below: it is an EAP Wi-Fi login service.
 
 ### Verizon
 - com.vzw.apnservice
@@ -178,6 +178,7 @@ All carrier apps are safe to remove. Package names vary by carrier:
 - com.att.android.attsmartwifi
 - com.att.myWireless
 - com.att.tv
+- com.att.csoiam.mobilekey (AT&T Mobile Key, an EAP Wi-Fi login service. Keep it if the device signs into AT&T Wi-Fi through the SIM. Seen on the Tab S12+, SM-X848U. Not in the safe presets.)
 
 ### T-Mobile
 - com.tmobile.pr.adapt
@@ -291,4 +292,4 @@ Factory reset will restore ALL removed packages.
 
 ---
 
-**Last Updated**: October 2025 for OneUI 8
+**Last Updated**: December 2026 for OneUI 8, 8.5 and 9

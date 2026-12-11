@@ -1,6 +1,6 @@
 # Device Comparison Guide
 
-Differences between Samsung Galaxy S25, S26 and Z Fold 8 models and debloating considerations.
+Differences between Samsung Galaxy S25, S26, Z Fold 8 and Tab S12+ models and debloating considerations.
 
 ## S25 Series Models
 
@@ -84,6 +84,39 @@ com.samsung.android.smartsuggestions      Now Brief (optional, see 08-z-fold8.tx
 
 ---
 
+## Galaxy Tab S12+ (OneUI 9)
+
+The Galaxy Tab S12+ is a tablet on the same OneUI 9 / Android 17 base as the Z Fold 8. The notes below come from an AT&T Tab S12+ (SM-X848U, OneUI 9.0, CSC ATT, build X848USQU2AZJA, MediaTek MT6993).
+
+| Model | OS out of box | S Pen | SoC |
+|-------|---------------|-------|-----|
+| **Tab S12+** (SM-X848U) | OneUI 9 / Android 17 | Yes | MediaTek MT6993 |
+
+### Debloating the Tab S12+
+
+- The main `01-07` lists still apply. Packages that are not on this tablet just report "not installed".
+- `09-tab-s12-plus.txt` adds Tab S12+ packages grouped by risk, with KEEP notes for the S Pen, DeX, Second Screen, and the MT6993 GPU drivers. These were inspected on-device but not removal-tested.
+- For the on-device flow, use `canta-lists/tab-s12-plus.json` (Canta) or `termux-scripts/tab-s12-plus-debloat.sh` (Termux).
+- Do not start from `z-fold8.json`. Cover-screen packages are the wrong model, and several Fold 8 safe packages are not installed here.
+
+### Tablet packages to keep
+
+```
+com.samsung.android.service.aircommand   S Pen Air Command (sdk.pen is not installed)
+com.samsung.android.sdk.handwriting      Handwriting
+com.samsung.android.app.notes            Samsung Notes (moderate.json removes it)
+com.android.systemui                     DeX lives here. There is no separate DeX package.
+com.samsung.android.honeyboard           Samsung Keyboard (DeX bootloop risk)
+com.samsung.android.mdx                  Link to Windows
+com.samsung.android.secondscreen         Second Screen
+com.samsung.gamedriver.mt6993            MT6993 GPU driver (not GPUWatch)
+com.samsung.pregpudriver.mt6993          MT6993 pre-GPU driver
+```
+
+`com.samsung.android.forest` is Digital Wellbeing and runs as `android.uid.system`. `com.samsung.android.app.clockpack` runs as `android.uid.systemui`. Do not remove either.
+
+---
+
 ## Bloatware Differences
 
 ### S25 / S25+
@@ -106,7 +139,9 @@ com.samsung.android.smartsuggestions      Now Brief (optional, see 08-z-fold8.tx
 
 ## Package Differences
 
-### S Pen Packages (Ultra Only)
+### S Pen Packages (Ultra phones and Tab S)
+
+Phone Ultras ship `com.samsung.android.sdk.pen`. The Tab S12+ does not. Its S Pen UI is Air Command (`com.samsung.android.service.aircommand`), plus the handwriting service. See `09-tab-s12-plus.txt`.
 
 **Safe to remove if:**
 - You don't use S Pen features
@@ -116,7 +151,7 @@ com.samsung.android.smartsuggestions      Now Brief (optional, see 08-z-fold8.tx
 ```
 com.samsung.android.sdk.pen
 com.samsung.android.sdk.penremote
-com.samsung.android.penup
+com.sec.penup
 ```
 
 **Keep if:**
@@ -169,6 +204,7 @@ All debloat scripts in this repository work on:
 - Galaxy S25 Ultra
 - Galaxy S26 Ultra
 - Galaxy Z Fold 8 (OneUI 9)
+- Galaxy Tab S12+ (OneUI 9)
 
 ### Model-Specific Notes
 
@@ -191,6 +227,11 @@ All debloat scripts in this repository work on:
 - Use `08-z-fold8.txt` for the Fold 8 extras
 - Read its KEEP section before removing anything wallpaper, AOD or widget related
 - Test the cover screen and Flex mode after debloat
+
+**If using Tab S12+:**
+- Use `09-tab-s12-plus.txt`, not the Fold 8 list
+- Keep Air Command, the handwriting service, System UI (DeX), Second Screen, and both MT6993 GPU driver packages
+- `moderate.json` removes Samsung Notes. Keep Notes if you use the S Pen.
 
 **If using S25 Edge:**
 - Review Edge panel packages
@@ -229,6 +270,12 @@ All debloat scripts in this repository work on:
 3. Keep the OneUI 9 Galaxy AI packages if you use AI features
 4. Test the cover screen, Flex mode, multi-window and Now Brief after debloat
 
+### Tab S12+
+1. Start with conservative, then add the SAFE section of `09-tab-s12-plus.txt`
+2. **Keep Air Command, DeX (System UI and the Samsung Keyboard), and Second Screen**
+3. Do not remove `gamedriver.mt6993` or `pregpudriver.mt6993`
+4. Test the S Pen, DeX, and Second Screen after debloat
+
 ---
 
-**Last Updated:** October 2026
+**Last Updated:** December 2026

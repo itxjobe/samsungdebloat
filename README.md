@@ -1,11 +1,11 @@
-# Samsung Galaxy S25 / S26 / Z Fold 8 Debloat Script (OneUI 8, 8.5 and 9)
+# Samsung Galaxy S25 / S26 / Z Fold 8 / Tab S12+ Debloat Script (OneUI 8, 8.5 and 9)
 
 ![GitHub stars](https://img.shields.io/github/stars/itxjobe/samsungdebloat?style=social)
 ![License](https://img.shields.io/github/license/itxjobe/samsungdebloat)
 
-Comprehensive ADB debloat toolkit for the Samsung Galaxy S25 series (OneUI 8), the Galaxy S26 Ultra (OneUI 8.5, Android 16), and the Galaxy Z Fold 8 (OneUI 9, Android 17). It lets you remove bloatware and unnecessary apps to improve performance, battery life, and privacy.
+Comprehensive ADB debloat toolkit for the Samsung Galaxy S25 series (OneUI 8), the Galaxy S26 Ultra (OneUI 8.5, Android 16), the Galaxy Z Fold 8 (OneUI 9, Android 17), and the Galaxy Tab S12+ (OneUI 9, Android 17). It lets you remove bloatware and unnecessary apps to improve performance, battery life, and privacy.
 
-> **TL;DR**: Remove bloatware from your Galaxy S25, S26 or Z Fold 8 (OneUI 8 / 8.5 / 9) without root. Copy a [Canta preset](canta-lists/) → Import from clipboard in Canta → Done in 5 minutes. S26 Ultra owners: see [`07-s26-ultra.txt`](07-s26-ultra.txt). Z Fold 8 / OneUI 9 owners: see [`08-z-fold8.txt`](08-z-fold8.txt). See [Quick Start](#quick-start-easiest-method).
+> **TL;DR**: Remove bloatware from your Galaxy S25, S26, Z Fold 8 or Tab S12+ (OneUI 8 / 8.5 / 9) without root. Copy a [Canta preset](canta-lists/) → Import from clipboard in Canta → Done in 5 minutes. S26 Ultra owners: see [`07-s26-ultra.txt`](07-s26-ultra.txt). Z Fold 8 / OneUI 9 owners: see [`08-z-fold8.txt`](08-z-fold8.txt). Tab S12+ owners: see [`09-tab-s12-plus.txt`](09-tab-s12-plus.txt). See [Quick Start](#quick-start-easiest-method).
 
 ### Supported devices
 
@@ -14,6 +14,7 @@ Comprehensive ADB debloat toolkit for the Samsung Galaxy S25 series (OneUI 8), t
 | Galaxy S25 series | OneUI 8 / Android 16 | Tested (S25 Edge) | [`conservative.json`](canta-lists/conservative.json) |
 | Galaxy S26 Ultra | OneUI 8.5 / Android 16 | Tested | [`s26-ultra.json`](canta-lists/s26-ultra.json) |
 | Galaxy Z Fold 8 | OneUI 9 / Android 17 | Packages inspected, removals not test-run | [`z-fold8.json`](canta-lists/z-fold8.json) |
+| Galaxy Tab S12+ | OneUI 9 / Android 17 | Packages inspected, removals not test-run | [`tab-s12-plus.json`](canta-lists/tab-s12-plus.json) |
 
 ⭐ **Found this helpful? [Star this repo](https://github.com/itxjobe/samsungdebloat) to help others find it!**
 
@@ -38,8 +39,8 @@ Maintained by [itxjobe](https://github.com/itxjobe). Updates and new-device note
 
 ## Features
 
-- **OneUI 8, 8.5 and 9 Compatible**: Tested on OneUI 8 (S25 series) and OneUI 8.5 (S26 Ultra), both Android 16, and inspected on OneUI 9 / Android 17 (Z Fold 8)
-- **S25, S26 and Z Fold 8 Coverage**: Tailored for the Galaxy S25 series, with device package lists for the S26 Ultra and the Z Fold 8
+- **OneUI 8, 8.5 and 9 Compatible**: Tested on OneUI 8 (S25 series) and OneUI 8.5 (S26 Ultra), both Android 16, and inspected on OneUI 9 / Android 17 (Z Fold 8 and Tab S12+)
+- **S25, S26, Z Fold 8 and Tab S12+ Coverage**: Tailored for the Galaxy S25 series, with device package lists for the S26 Ultra, the Z Fold 8 and the Tab S12+
 - **Bixby & Gemini Preserved**: Options to keep AI assistants functional
 - **Categorized Removal**: Organized by safety level and app category
 - **No Root Required**: Uses ADB commands only
@@ -47,7 +48,7 @@ Maintained by [itxjobe](https://github.com/itxjobe). Updates and new-device note
 
 ## Quick Start (Easiest Method)
 
-**The fastest way to debloat your Galaxy S25, S26 or Z Fold 8 - no computer needed!**
+**The fastest way to debloat your Galaxy S25, S26, Z Fold 8 or Tab S12+ - no computer needed!**
 
 1. **Install apps on phone**:
    - **Shizuku** - Provides ADB permissions. On Android 16 / 17 (OneUI 8, 8.5, 9) use the maintained [thedjchi fork](https://github.com/thedjchi/Shizuku/releases/latest) (v13.7.0 adds Android 17 support). The original [RikkaApps Shizuku](https://shizuku.rikka.app/) has not been updated since May 2025
@@ -195,6 +196,7 @@ adb shell pm uninstall --user 0 com.facebook.katana
 - `06-oneui8-specific.txt` - OneUI 8 new apps and features
 - `07-s26-ultra.txt` - Verified Galaxy S26 Ultra extras (OneUI 8.5)
 - `08-z-fold8.txt` - Galaxy Z Fold 8 extras and OneUI 9 keep notes
+- `09-tab-s12-plus.txt` - Galaxy Tab S12+ extras and tablet keep notes (S Pen, DeX, Second Screen)
 - `batch-commands.txt` - Pre-made batch removal commands
 
 ### On-Device Files
@@ -260,13 +262,15 @@ OneUI 9 (Android 17) launched on the Galaxy Z Fold 8, Fold 8 Ultra and Flip 8. W
 
 See `08-z-fold8.txt` for details and [POST-UPDATE-GUIDE.md](POST-UPDATE-GUIDE.md) if you are updating from OneUI 8 or 8.5.
 
+The Galaxy Tab S12+ (SM-X848U) runs the same OneUI 9 / Android 17 base. It has an S Pen (Air Command, not `sdk.pen`) and DeX (System UI, not a separate package). It has no cover screen, and `aodservice` is not installed. Keep the MT6993 GPU driver packages. See `09-tab-s12-plus.txt`.
+
 ## Compatibility
 
 - **Tested On**: Samsung Galaxy S25 Edge and Galaxy S26 Ultra
-- **Inspected On**: Galaxy Z Fold 8 (OneUI 9; packages verified present, removals not test-run)
+- **Inspected On**: Galaxy Z Fold 8 and Galaxy Tab S12+ (OneUI 9; packages verified present, removals not test-run)
 - **OneUI Version**: 8.0 / 8.5 / 9.0
 - **Android Version**: 16 / 17
-- **Should work on**: S25, S25+, S25 Ultra (OneUI 8), S26 Ultra (OneUI 8.5, and OneUI 9 after its update), Z Fold 8 / Fold 8 Ultra / Flip 8 (OneUI 9)
+- **Should work on**: S25, S25+, S25 Ultra (OneUI 8), S26 Ultra (OneUI 8.5, and OneUI 9 after its update), Z Fold 8 / Fold 8 Ultra / Flip 8 (OneUI 9), Tab S12+ (OneUI 9)
 
 ## Post-Debloat Checklist
 
@@ -279,6 +283,7 @@ After debloating, verify these features still work (if you use them):
 - [ ] Gemini/Google Assistant (if desired)
 - [ ] Samsung Pay (if not removed)
 - [ ] Samsung DEX (if using)
+- [ ] S Pen and Second Screen (Tab S12+ and S Pen phones)
 - [ ] Secure Folder
 - [ ] Knox features
 - [ ] Circle to Search
@@ -301,7 +306,7 @@ This script was compiled from:
 - Tom4tot's Galaxy S24 Debloat Script
 - Community feedback on Reddit (r/GalaxyS25, r/Android)
 - Official Samsung package documentation
-- Personal testing on S25 Edge (OneUI 8) and S26 Ultra (OneUI 8.5), and on-device inspection of a Z Fold 8 (OneUI 9)
+- Personal testing on S25 Edge (OneUI 8) and S26 Ultra (OneUI 8.5), and on-device inspection of a Z Fold 8 and a Tab S12+ (OneUI 9)
 
 ## Credits & Acknowledgments
 
@@ -370,6 +375,6 @@ MIT License - Free to use and modify
 
 ---
 
-**Last Updated**: October 2026
+**Last Updated**: December 2026
 **OneUI Version**: 8.0 / 8.5 / 9.0
-**Device**: Samsung Galaxy S25 Edge, S26 Ultra and Z Fold 8
+**Device**: Samsung Galaxy S25 Edge, S26 Ultra, Z Fold 8 and Tab S12+

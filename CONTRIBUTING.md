@@ -93,7 +93,7 @@ Samsung Pay crashes on launch
 - Bad: "Add this package"
 
 ### What to Include
-- Device model (e.g. S25, S25 Ultra, S26 Ultra, Z Fold 8) and OneUI version
+- Device model (e.g. S25, S25 Ultra, S26 Ultra, Z Fold 8, Tab S12+) and OneUI version
 - OneUI version
 - Specific packages removed
 - Steps to reproduce

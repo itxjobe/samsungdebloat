@@ -1,0 +1,13 @@
+# ADB AppControl Import List - Galaxy Tab S12+ (OneUI 9)
+# Built from a Galaxy Tab S12+ (SM-X848U, AT&T, OneUI 9 / Android 17).
+# Import this into ADB AppControl. Safe additional removals only.
+# S Pen, DeX, Second Screen, GPU drivers and optional tablet features
+# are in 09-tab-s12-plus.txt and are intentionally left out of this list.
+
+com.samsung.android.service.peoplestripe
+com.samsung.android.warrantycare
+com.samsung.gpuwatchapp
+com.google.android.apps.accessibility.voiceaccess
+com.android.virtualization.terminal
+com.android.egg
+com.samsung.SMT.lang_es_us_l01

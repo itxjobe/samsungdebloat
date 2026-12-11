@@ -8,12 +8,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- Galaxy Tab S12+ (OneUI 9 / Android 17) support, built from a Tab S12+ (SM-X848U, AT&T, OneUI 9.0, build X848USQU2AZJA, MediaTek MT6993). Every package was confirmed present and inspected with dumpsys; removals were not test-run
+- `09-tab-s12-plus.txt` with a safe section, optional tablet features (Daily Board, Samsung Flow, Smart View, S Pen magnifier, AT&T Mobile Key), and KEEP notes for Air Command, DeX, Second Screen, and the MT6993 GPU drivers
+- `canta-lists/tab-s12-plus.json`, `termux-scripts/tab-s12-plus-debloat.sh` and `tool-configs/adb-appcontrol-tab-s12-plus.txt` for the safe extras
+
+### Fixed
+- DEVICE-COMPARISON called S Pen packages "Ultra only". The Tab S12+ has an S Pen, and it does not ship `com.samsung.android.sdk.pen`
+- The compatibility matrix stopped at 1.2.0 and had no Z Fold 8 column, so it disagreed with the 1.3.0 changelog
+- `tool-configs/README.md` described ADB AppControl lists as XML and described UAD JSON presets that are not in the repo. The lists are plain text. UAD export is `scripts/export-to-uad.sh`
+- OneUI 9 Bixby notes now include the Tab S12+. The same four packages are present (`bixby.agent`, `.wakeup`, `.ondevice.enus`, `.ondevice.esus`)
+- `04-optional-removals.txt` and DEVICE-COMPARISON named PENUP as `com.samsung.android.penup`. The real package is `com.sec.penup` (already used later in 04). The bad name is gone
+
 ### Planned
 - Screenshots for visual guide
 - Video tutorials
 - Additional community configurations
 - OneUI 8.1 compatibility testing
 - Removal testing of the `08-z-fold8.txt` SAFE section on a Z Fold 8
+- Removal testing of the `09-tab-s12-plus.txt` SAFE section on a Tab S12+
 
 ---
 
@@ -219,12 +232,14 @@ git pull origin main
 
 ## Compatibility Matrix
 
-| Version | OneUI | Android | S25 Edge | S25/S25+ | S25 Ultra | S26 Ultra | Notes |
-|---------|-------|---------|----------|----------|-----------|-----------|-------|
-| 1.2.0   | 8.5   | 16      | ✅       | ✅       | ✅        | ✅        | S26 Ultra list verified (SM-S948B) |
-| 1.1.0   | 8.0   | 16      | ✅       | ✅       | ✅        | ⚠️        | Full S25 support |
-| 1.1.0   | 8.5   | 16      | ✅       | ✅       | ✅        | ⚠️        | Expected compatible |
-| 1.0.0   | 8.0   | 16      | ✅       | ⚠️       | ⚠️        | ❌        | Basic support |
+| Version | OneUI | Android | S25 Edge | S25/S25+ | S25 Ultra | S26 Ultra | Z Fold 8 | Tab S12+ | Notes |
+|---------|-------|---------|----------|----------|-----------|-----------|----------|----------|-------|
+| Unreleased | 9.0 | 17 | ✅ | ✅ | ✅ | ✅ | ⚠️ | ⚠️ | Tab S12+ list inspected (SM-X848U). Removals not test-run |
+| 1.3.2 | 8 / 8.5 / 9 | 16 / 17 | ✅ | ✅ | ✅ | ✅ | ⚠️ | ❌ | Current release. Fold 8 inspected, not removal-tested |
+| 1.2.0   | 8.5   | 16      | ✅       | ✅       | ✅        | ✅        | ❌ | ❌ | S26 Ultra list verified (SM-S948B) |
+| 1.1.0   | 8.0   | 16      | ✅       | ✅       | ✅        | ⚠️        | ❌ | ❌ | Full S25 support |
+| 1.1.0   | 8.5   | 16      | ✅       | ✅       | ✅        | ⚠️        | ❌ | ❌ | Expected compatible |
+| 1.0.0   | 8.0   | 16      | ✅       | ⚠️       | ⚠️        | ❌        | ❌ | ❌ | Basic support |
 
 **Legend:**
 - ✅ Fully tested and supported
@@ -277,4 +292,4 @@ Found a bug or issue?
 
 ---
 
-**Last Updated:** October 2025
+**Last Updated:** December 2026

@@ -11,6 +11,7 @@ OneUI 9 moves to Android 17 and changes some packages. After the update:
 3. **Keep the new Galaxy AI packages**: `intellivoiceservice`, `offline.languagemodel`, `vision.model`, `scs`, `visual.cloudcore`. See the KEEP section of `08-z-fold8.txt`.
 4. **Expect "not installed" messages** for packages that no longer exist, such as `bixby.service`, `bixby.voiceinput` and `bixbyvision.framework`. They are harmless.
 5. **Foldables**: keep `aodservice` and `dressroom`, which drive the cover screen widgets and wallpaper.
+6. **Tab S12+**: there is no cover screen and `aodservice` is not installed. Keep Air Command, System UI, Second Screen, and `gamedriver.mt6993` / `pregpudriver.mt6993`. See `09-tab-s12-plus.txt`.
 
 
 ## After Major Updates (OneUI 8.0 → 8.1, etc.)
@@ -97,7 +98,7 @@ After any update, test:
 adb shell pm list packages > pre-update-packages.txt
 
 # Note what you removed (if you didn't track it)
-# Compare with a stock list for your device (see 07-s26-ultra.txt or 08-z-fold8.txt)
+# Compare with a stock list for your device (see 07-s26-ultra.txt, 08-z-fold8.txt or 09-tab-s12-plus.txt)
 ```
 
 ### After Update
@@ -116,4 +117,4 @@ Run appropriate scripts again, or remove individual packages.
 
 ---
 
-**Last Updated:** October 2026
+**Last Updated:** December 2026

@@ -4,7 +4,7 @@ Pre-made configuration files for popular debloat tools.
 
 ## ADB AppControl
 
-XML configuration files for ADB AppControl software.
+Plain-text package lists for ADB AppControl (one package name per line, not XML).
 
 **Usage:**
 1. Download ADB AppControl: https://adbappcontrol.com/
@@ -14,20 +14,15 @@ XML configuration files for ADB AppControl software.
 
 ## Universal Android Debloater (UAD)
 
-JSON presets for UAD Next tool.
-
-**Usage:**
-1. Download UAD: https://github.com/0x192/universal-android-debloater-next-generation
-2. Load preset
-3. Review packages
-4. Execute
+This directory does not contain UAD presets. `scripts/export-to-uad.sh` builds a UAD JSON file from the package lists.
 
 ## Files
 
 - `adb-appcontrol-conservative.txt` - Safe removals only
 - `adb-appcontrol-s26-ultra.txt` - Verified Galaxy S26 Ultra safe extras (OneUI 8.5)
 - `adb-appcontrol-z-fold8.txt` - Galaxy Z Fold 8 safe extras (OneUI 9)
+- `adb-appcontrol-tab-s12-plus.txt` - Galaxy Tab S12+ safe extras (OneUI 9)
 
 ---
 
-**Last Updated:** October 2026
+**Last Updated:** December 2026

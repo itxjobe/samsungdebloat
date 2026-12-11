@@ -1,6 +1,6 @@
 # Quick Start Guide - Samsung Galaxy Debloat
 
-Get started debloating your Samsung Galaxy (S25, S26, Z Fold 8) in 5 minutes!
+Get started debloating your Samsung Galaxy (S25, S26, Z Fold 8, Tab S12+) in 5 minutes!
 
 ## Prerequisites (One-time setup)
 
