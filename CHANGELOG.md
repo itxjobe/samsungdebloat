@@ -19,6 +19,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `tool-configs/README.md` described ADB AppControl lists as XML and described UAD JSON presets that are not in the repo. The lists are plain text. UAD export is `scripts/export-to-uad.sh`
 - OneUI 9 Bixby notes now include the Tab S12+. The same four packages are present (`bixby.agent`, `.wakeup`, `.ondevice.enus`, `.ondevice.esus`)
 - `04-optional-removals.txt` and DEVICE-COMPARISON named PENUP as `com.samsung.android.penup`. The real package is `com.sec.penup` (already used later in 04). The bad name is gone
+- README contents linked to headings that do not exist. They now point at Repository Structure, Recommended Debloat Levels, and Post-Debloat Checklist
+- `ADB-SETUP-GUIDE.md` pointed at `VISUAL-GUIDE.md`, which was never added. It now points at the QUICKSTART developer-options steps
+- `packages-database/README.md` listed `google/`, `carrier/`, `third-party/`, and three category files that are not in the repo
+- `scripts/auto-debloat.sh` presented itself as S25 Edge only. The banner now matches the shared lists. Device extras stay in 07, 08, and 09
+- DOCUMENTATION-INDEX version was still 1.2.0, and its device-comparison row omitted S26, Fold 8, and Tab S12+
 
 ### Planned
 - Screenshots for visual guide

@@ -1,5 +1,6 @@
 #!/bin/bash
-# Automated Debloat Script for Samsung Galaxy S25 Edge
+# Automated debloat for the shared Samsung lists (01-06).
+# Device extras are separate: 07 S26 Ultra, 08 Z Fold 8, 09 Tab S12+.
 # Automates the entire debloating process with user selection
 
 # Note: we intentionally do NOT use `set -e`. Removing a package that is
@@ -18,7 +19,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(dirname "$SCRIPT_DIR")"
 
 echo -e "${BLUE}========================================${NC}"
-echo -e "${BLUE}Samsung Galaxy S25 Edge Auto-Debloat${NC}"
+echo -e "${BLUE}Samsung Galaxy Auto-Debloat${NC}"
 echo -e "${BLUE}========================================${NC}"
 echo ""
 
@@ -242,7 +243,7 @@ echo ""
 echo -e "${YELLOW}Generating report...${NC}"
 
 {
-    echo "Samsung Galaxy S25 Edge Debloat Report"
+    echo "Samsung Galaxy Debloat Report"
     echo "Generated: $(date)"
     echo "========================================"
     echo ""

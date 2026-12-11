@@ -31,7 +31,7 @@ Complete guide to all documentation in this repository.
 
 | Document | Purpose | When to Use |
 |----------|---------|-------------|
-| [DEVICE-COMPARISON.md](DEVICE-COMPARISON.md) | S25 model differences | Have S25/S25+/S25 Ultra |
+| [DEVICE-COMPARISON.md](DEVICE-COMPARISON.md) | S25, S26 Ultra, Z Fold 8, and Tab S12+ differences | Picking a device list |
 | [regions/USA-Verizon.md](regions/USA-Verizon.md) | Verizon-specific | On Verizon network |
 | [regions/USA-TMobile.md](regions/USA-TMobile.md) | T-Mobile-specific | On T-Mobile network |
 | [regions/EU-General.md](regions/EU-General.md) | European models | Phone bought in EU |
@@ -215,4 +215,4 @@ Current status: ✅ All core documentation complete
 ---
 
 **Last Updated:** December 2026
-**Version:** 1.2.0
+**Version:** 1.3.2, plus unreleased Tab S12+ on main

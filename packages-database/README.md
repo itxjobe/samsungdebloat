@@ -1,16 +1,17 @@
 # Package Database
 
-Detailed information about every debloatable package on Samsung Galaxy S25 Edge.
+Notes on individual packages. The database is small. Most package decisions live in the numbered lists and `package-reference.md`.
 
 ## Directory Structure
 
 ```
 packages-database/
-├── samsung/          # Samsung apps
-├── google/           # Google apps
-├── carrier/          # Carrier-specific apps
-└── third-party/      # Facebook, Microsoft, etc.
+├── samsung/              # Package notes that exist today
+├── PACKAGE-TEMPLATE.md
+└── README.md
 ```
+
+There is no `google/`, `carrier/`, or `third-party/` directory yet. Carrier packages are in `02-bloatware-carriers.txt` and `package-reference.md`.
 
 ## Package File Format
 
@@ -67,15 +68,12 @@ To add package information:
 
 ## Search by Feature
 
-**Want to remove tracking:**
-See `category-tracking.md`
+Those category files are not in the repo. Use these instead:
 
-**Want to improve battery:**
-See `category-battery-drainers.md`
-
-**Want to free RAM:**
-See `category-heavy-services.md`
+- Tracking and privacy: `community-configs/privacy-focused.txt` and `SUGGESTIONS.md`
+- Battery: `community-configs/battery-focused.txt`
+- What a package does: `package-reference.md`
 
 ---
 
-**Last Updated:** October 2025
+**Last Updated:** December 2026

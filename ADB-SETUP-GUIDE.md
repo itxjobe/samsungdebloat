@@ -341,7 +341,7 @@ List of devices attached
 
 **Step 1: Enable USB Debugging on phone**
 
-See VISUAL-GUIDE.md for detailed steps.
+Settings > About phone > Software information > tap Build number 7 times, then Settings > Developer options > USB debugging. The same steps are in QUICKSTART.md. There is no VISUAL-GUIDE.md in this repo.
 
 **Step 2: Connect phone via USB**
 
