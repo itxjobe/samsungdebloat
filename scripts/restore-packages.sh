@@ -20,9 +20,11 @@ if [ ! -d "$BACKUP_DIR" ]; then
 fi
 
 # List available backups
+# Both backup-packages.sh (backup_*.txt) and auto-debloat.sh
+# (packages_before_debloat_*.txt) produce restorable backups.
 echo "Available backups:"
 echo ""
-backups=($(ls -t "$BACKUP_DIR"/backup_*.txt 2>/dev/null))
+backups=($(ls -t "$BACKUP_DIR"/backup_*.txt "$BACKUP_DIR"/packages_before_debloat_*.txt 2>/dev/null))
 
 if [ ${#backups[@]} -eq 0 ]; then
     echo "No backup files found."
