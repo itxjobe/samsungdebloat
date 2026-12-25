@@ -23,7 +23,6 @@ if ! adb devices | grep -q "device$"; then
 fi
 
 # Temporary files
-SELECTED_PACKAGES=$(mktemp)
 DEBLOAT_SCRIPT=$(mktemp)
 
 # Categories with descriptions
@@ -134,7 +133,6 @@ count=0
 for pkg in $FINAL_SELECTION; do
     pkg_clean=$(echo "$pkg" | tr -d '"')
     echo "adb shell pm uninstall --user 0 $pkg_clean" >> "$DEBLOAT_SCRIPT"
-    echo "$pkg_clean" >> "$SELECTED_PACKAGES"
     count=$((count + 1))
 done
 
@@ -165,5 +163,3 @@ else
     echo "Script saved to: $DEBLOAT_SCRIPT"
     echo "Run manually: bash $DEBLOAT_SCRIPT"
 fi
-
-rm "$SELECTED_PACKAGES"
