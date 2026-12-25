@@ -52,8 +52,10 @@ CURRENT_PACKAGES=$(mktemp)
 adb shell pm list packages | sort > "$CURRENT_PACKAGES"
 
 # Extract packages from backup
+# Backups repeat packages across the all/user/system/disabled sections, so
+# sort -u is required or comm below reports installed packages as removed.
 BACKUP_PACKAGES=$(mktemp)
-grep "^package:" "$BACKUP_FILE" | sort > "$BACKUP_PACKAGES"
+grep "^package:" "$BACKUP_FILE" | sort -u > "$BACKUP_PACKAGES"
 
 # Find removed packages
 REMOVED=$(comm -23 "$BACKUP_PACKAGES" "$CURRENT_PACKAGES")
