@@ -172,7 +172,9 @@ run_debloat_file() {
 
             # Run the command. `adb shell` exits 0 even when pm reports a
             # failure, so we check pm's own output for "Success" instead.
-            result=$(eval "$line" 2>&1)
+            # Stdin is /dev/null so adb shell cannot drain the list file the
+            # loop below is reading (that would stop it after one package).
+            result=$(eval "$line" 2>&1 < /dev/null)
 
             if echo "$result" | grep -qi "Success"; then
                 success=$((success + 1))
