@@ -63,8 +63,10 @@ echo ""
 echo "Generating comparison..."
 echo ""
 
-BEFORE_COUNT=$(grep -c "^package:" "$BEFORE_FILE")
-AFTER_COUNT=$(grep -c "^package:" "$AFTER_FILE")
+# Count unique packages: backup files repeat packages across their
+# all/user/system/disabled sections, so de-duplicate before counting.
+BEFORE_COUNT=$(grep "^package:" "$BEFORE_FILE" | sort -u | wc -l)
+AFTER_COUNT=$(grep "^package:" "$AFTER_FILE" | sort -u | wc -l)
 REMOVED_COUNT=$((BEFORE_COUNT - AFTER_COUNT))
 
 echo "=========================================="
@@ -81,7 +83,7 @@ echo "==========================================
 echo "REMOVED PACKAGES:"
 echo "=========================================="
 
-comm -23 <(grep "^package:" "$BEFORE_FILE" | sort) <(grep "^package:" "$AFTER_FILE" | sort) | sed 's/package://' | while read -r pkg; do
+comm -23 <(grep "^package:" "$BEFORE_FILE" | sort -u) <(grep "^package:" "$AFTER_FILE" | sort -u) | sed 's/package://' | while read -r pkg; do
     # Try to identify what it is
     case $pkg in
         *facebook*) echo "$pkg (Facebook)" ;;
@@ -114,7 +116,7 @@ REPORT_FILE="$BACKUP_DIR/comparison_$(date +%Y%m%d_%H%M%S).txt"
     echo "Removed: $REMOVED_COUNT packages"
     echo ""
     echo "REMOVED PACKAGES:"
-    comm -23 <(grep "^package:" "$BEFORE_FILE" | sort) <(grep "^package:" "$AFTER_FILE" | sort)
+    comm -23 <(grep "^package:" "$BEFORE_FILE" | sort -u) <(grep "^package:" "$AFTER_FILE" | sort -u)
 } > "$REPORT_FILE"
 
 echo "Report saved to: $REPORT_FILE"

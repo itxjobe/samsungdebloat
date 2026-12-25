@@ -20,9 +20,11 @@ if [ ! -d "$BACKUP_DIR" ]; then
 fi
 
 # List available backups
+# Both backup-packages.sh (backup_*.txt) and auto-debloat.sh
+# (packages_before_debloat_*.txt) produce restorable backups.
 echo "Available backups:"
 echo ""
-backups=($(ls -t "$BACKUP_DIR"/backup_*.txt 2>/dev/null))
+backups=($(ls -t "$BACKUP_DIR"/backup_*.txt "$BACKUP_DIR"/packages_before_debloat_*.txt 2>/dev/null))
 
 if [ ${#backups[@]} -eq 0 ]; then
     echo "No backup files found."
@@ -52,8 +54,10 @@ CURRENT_PACKAGES=$(mktemp)
 adb shell pm list packages | sort > "$CURRENT_PACKAGES"
 
 # Extract packages from backup
+# Backups repeat packages across the all/user/system/disabled sections, so
+# sort -u is required or comm below reports installed packages as removed.
 BACKUP_PACKAGES=$(mktemp)
-grep "^package:" "$BACKUP_FILE" | sort > "$BACKUP_PACKAGES"
+grep "^package:" "$BACKUP_FILE" | sort -u > "$BACKUP_PACKAGES"
 
 # Find removed packages
 REMOVED=$(comm -23 "$BACKUP_PACKAGES" "$CURRENT_PACKAGES")
@@ -88,7 +92,9 @@ failed=0
 while IFS= read -r pkg; do
     package=$(echo "$pkg" | sed 's/package://')
 
-    adb shell cmd package install-existing "$package" &> /dev/null
+    # < /dev/null keeps adb shell from draining the loop input, which would
+    # stop the restore after the first package.
+    adb shell cmd package install-existing "$package" < /dev/null &> /dev/null
 
     if [ $? -eq 0 ]; then
         echo "✓ Restored: $package"
