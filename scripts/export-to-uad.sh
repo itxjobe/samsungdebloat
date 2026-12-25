@@ -41,14 +41,18 @@ PACKAGES=()
 if [ "$SOURCE" = "multiple" ]; then
     for file in "$REPO_ROOT/01-safe-user-apps.txt" "$REPO_ROOT/02-bloatware-carriers.txt" "$REPO_ROOT/03-safe-system-apps.txt"; do
         while IFS= read -r line; do
-            if [[ "$line" =~ pm\ uninstall.*\ ([a-z0-9.]+)$ ]]; then
+            # Skip commented-out lines. Package names may contain capitals
+            # and underscores (e.g. com.amazon.mShop.android.shopping).
+            [[ "$line" =~ ^#.*$ ]] && continue
+            if [[ "$line" =~ pm\ uninstall.*\ ([A-Za-z0-9._]+)$ ]]; then
                 PACKAGES+=("${BASH_REMATCH[1]}")
             fi
         done < "$file"
     done
 else
     while IFS= read -r line; do
-        if [[ "$line" =~ pm\ uninstall.*\ ([a-z0-9.]+)$ ]]; then
+        [[ "$line" =~ ^#.*$ ]] && continue
+        if [[ "$line" =~ pm\ uninstall.*\ ([A-Za-z0-9._]+)$ ]]; then
             PACKAGES+=("${BASH_REMATCH[1]}")
         fi
     done < "$SOURCE"
