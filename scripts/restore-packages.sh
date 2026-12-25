@@ -88,7 +88,9 @@ failed=0
 while IFS= read -r pkg; do
     package=$(echo "$pkg" | sed 's/package://')
 
-    adb shell cmd package install-existing "$package" &> /dev/null
+    # < /dev/null keeps adb shell from draining the loop input, which would
+    # stop the restore after the first package.
+    adb shell cmd package install-existing "$package" < /dev/null &> /dev/null
 
     if [ $? -eq 0 ]; then
         echo "✓ Restored: $package"
