@@ -3,6 +3,9 @@
 # Conservative + Samsung duplicates + some Google apps
 # Run in Termux with: bash moderate-debloat.sh
 
+# Script directory (so sibling scripts resolve from any working directory)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 echo "========================================="
 echo "Moderate Debloat for S25 Edge"
 echo "========================================="
@@ -35,7 +38,7 @@ echo ""
 
 # Run conservative first
 echo "Running conservative debloat..."
-bash conservative-debloat.sh
+bash "$SCRIPT_DIR/conservative-debloat.sh"
 
 # Samsung apps with Google alternatives
 echo ""
